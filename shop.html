@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍬 Sugar Lane · sweet shop</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #fef7f2;
+            color: #3a2e28;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER / NAVBAR ===== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 2rem;
+            box-shadow: 0 8px 28px rgba(235, 190, 170, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #f3cfbf;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h2 {
+            font-size: 2.2rem;
+            color: #b45f4b;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            padding: 0.5rem 1.2rem;
+            margin: 0 0.2rem;
+            text-decoration: none;
+            color: #5b3f35;
+            font-weight: 600;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+        }
+
+        .nav-links a i {
+            color: #b45f4b;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a.active-tab {
+            background: #eac2b2;
+            color: #2f1f19;
+            box-shadow: 0 4px 10px #dbb09e;
+        }
+
+        .nav-links a.active-tab i {
+            color: #7b4a39;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: #ffe5db;
+            border: 2px solid #dbb09e;
+            border-radius: 50px;
+            padding: 0.6rem 1.8rem;
+            font-weight: 600;
+            color: #4f3329;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: 0.15s;
+        }
+
+        .btn i { color: #b45f4b; }
+        .btn:hover { background: #f7d2c2; transform: scale(1.02); }
+
+        /* ===== SEARCH SECTION ===== */
+        .search-section {
+            background: #faeade;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .search-wrapper {
+            background: white;
+            border: 2px solid #eac2b2;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0.2rem 0.2rem 0.2rem 1.5rem;
+            min-width: 280px;
+            flex: 1 1 300px;
+        }
+        .search-wrapper i { color: #b45f4b; margin-right: 8px; }
+        .search-wrapper input {
+            border: none;
+            padding: 0.8rem 0;
+            width: 100%;
+            outline: none;
+            background: transparent;
+            font-size: 1rem;
+        }
+        .search-btn {
+            background: #e4bbaa;
+            border: none;
+            border-radius: 60px;
+            padding: 0.8rem 2.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 2px solid #c78d74;
+            transition: 0.15s;
+        }
+        .search-btn:hover { background: #d6a28d; }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ===== PAGE SECTIONS ===== */
+        .page { display: none; }
+        .active-page { display: block; }
+
+        /* ===== GALLERY GRID ===== */
+        .gallery h2, .menu-section h2 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            color: #a55b45;
+            border-left: 10px solid #ecc0af;
+            padding-left: 1.2rem;
+            margin: 2rem 0 1.5rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px #edd9cf;
+            border: 2px solid #fadcd0;
+            transition: 0.2s;
+        }
+        .gallery-item:hover { transform: scale(1.02); }
+        .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .gallery-item p {
+            text-align: center;
+            padding: 1rem;
+            font-weight: 600;
+            color: #67493e;
+        }
+
+        /* ===== MENU GRID ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .menu-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem 1rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 14px 28px #e7cfc2;
+            border: 2px solid #f3cfbf;
+            transition: 0.2s;
+        }
+        .menu-card:hover { box-shadow: 0 18px 34px #dbb7a6; }
+        .menu-card h3 { font-size: 1.9rem; color: #8f5541; }
+        .price { font-size: 1.5rem; color: #b45f4b; margin: 0.5rem 0 1rem; }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.8rem;
+        }
+        .add-to-cart, .remove-from-cart {
+            border: none;
+            border-radius: 60px;
+            padding: 0.6rem 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+        }
+        .add-to-cart {
+            background: #fbe6dc;
+            border: 2px solid #d49c84;
+        }
+        .add-to-cart:hover { background: #ecc2b2; }
+        .remove-from-cart {
+            background: #f8d7d7;
+            border: 2px solid #cc9a9a;
+            color: #8b4f4f;
+        }
+        .remove-from-cart:hover { background: #f0bcbc; }
+        .remove-from-cart:disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* ===== CART PAGE (with images) ===== */
+        .cart-container {
+            background: #fffcf9;
+            border-radius: 70px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 50px #eacbbb;
+            border: 5px solid #f3cfbf;
+            margin: 1rem 0;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #fff2ea;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            margin: 1rem 0;
+            border: 2px solid #e4bbaa;
+            font-weight: 600;
+        }
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            object-fit: cover;
+            border: 2px solid #e4bbaa;
+        }
+        .cart-item-details {
+            flex: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-item-remove {
+            background: transparent;
+            border: none;
+            color: #c07a64;
+            font-size: 1.4rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        .cart-total {
+            font-size: 2rem;
+            text-align: right;
+            margin: 2rem 0;
+            font-weight: 700;
+            color: #814f3b;
+        }
+
+        /* ===== LOGIN / SIGNUP PANEL ===== */
+        .login-card {
+            background: #fffcf9;
+            border-radius: 70px;
+            padding: 2.5rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            box-shadow: 0 30px 50px #eacbbb;
+            border: 5px solid #f3cfbf;
+        }
+        .input-group { margin-bottom: 1.5rem; }
+        .input-group label {
+            font-weight: 600; color: #5d4035; display: block; margin-bottom: 6px;
+        }
+        .input-group input {
+            width: 100%; padding: 1rem 1.5rem; border-radius: 60px;
+            border: 2px solid #ecc0af; font-size: 1rem; outline: none;
+        }
+        .login-tabs {
+            display: flex; gap: 0.5rem; margin-bottom: 2rem;
+        }
+        .login-tab {
+            flex: 1; text-align: center; padding: 0.8rem; border-radius: 60px;
+            background: #faeade; border: 2px solid #eac2b2; cursor: pointer;
+            font-weight: 600; color: #5d4035;
+        }
+        .login-tab.active-login-tab {
+            background: #eac2b2; color: #2f1f19; border-color: #b8836d;
+        }
+        .login-panel { display: none; }
+        .active-login-panel { display: block; }
+
+        /* ===== ADMIN PANEL (with secure login) ===== */
+        .admin-wrapper {
+            background: #fffcf9; border-radius: 70px; padding: 2.5rem;
+            box-shadow: 0 30px 50px #eacbbb; border: 5px solid #f3cfbf;
+        }
+        .admin-login-section {
+            max-width: 400px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        .admin-login-section.hidden {
+            display: none;
+        }
+        .admin-panel-content {
+            display: block;
+        }
+        .admin-panel-content.hidden {
+            display: none;
+        }
+        .admin-grid {
+            display: flex; gap: 2rem; flex-wrap: wrap; margin: 2rem 0;
+        }
+        .card {
+            background: #fef4ed; border-radius: 50px; padding: 2rem;
+            flex: 1 1 280px; border: 3px solid #eac2b2;
+        }
+        .user-list, .order-list {
+            list-style: none; background: white; border-radius: 40px;
+            padding: 1rem 1.5rem; border: 2px solid #ecc0af; margin: 1rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .user-list li, .order-list li {
+            padding: 0.6rem 0; border-bottom: 2px solid #fad7cb;
+            font-size: 0.95rem;
+        }
+        .gallery-preview {
+            display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0;
+        }
+        .gallery-preview img {
+            width: 80px; height: 80px; border-radius: 30px; border: 3px solid #e4bbaa; object-fit: cover;
+        }
+
+        /* ===== CONTACT / FOOTER ===== */
+        .contact-tab {
+            background: #fae7dd; border-radius: 60px; padding: 2rem;
+            margin: 3rem 0; display: flex; justify-content: space-between;
+            align-items: center; border: 4px solid #ecc7b8; flex-wrap: wrap;
+        }
+        footer {
+            text-align: center; padding: 2rem; color: #b99988;
+            background: #faeade; border-top: 4px solid #f0cdbc;
+            margin-top: 2rem;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #a15b45; color: white; padding: 1rem 2.2rem;
+            border-radius: 60px; font-weight: 600; box-shadow: 0 12px 28px #d4a28f;
+            z-index: 999;
+        }
+        .hidden { display: none; }
+
+        .btn-outline {
+            background: transparent; border: 2px solid #b8836d;
+        }
+
+        @media (max-width: 680px) {
+            .navbar { flex-direction: column; gap: 0.8rem; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" class="toast hidden"></div>
+
+    <header>
+        <div class="navbar">
+            <div class="logo"><h2><i class="fas fa-candy-cane"></i> sugar lane</h2></div>
+            <div class="nav-links" id="navLinks">
+                <a onclick="showPage('home')" id="tab-home" class="active-tab"><i class="fas fa-home"></i> home</a>
+                <a onclick="showPage('gallery')" id="tab-gallery"><i class="fas fa-images"></i> gallery</a>
+                <a onclick="showPage('contact')" id="tab-contact"><i class="fas fa-phone-alt"></i> contact</a>
+                <a onclick="showPage('admin')" id="tab-admin"><i class="fas fa-user-shield"></i> admin</a>
+            </div>
+            <div class="user-actions">
+                <a class="btn" onclick="showPage('cart')" id="cartBtnHeader"><i class="fas fa-shopping-bag"></i> cart (<span id="cartCount">0</span>)</a>
+                <a class="btn" onclick="showPage('login')"><i class="fas fa-user-circle"></i> login</a>
+            </div>
+        </div>
+        <!-- search bar (visible only on home) -->
+        <div id="searchSection" class="search-section">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="search gulab, jalebi, laddoo...">
+            </div>
+            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> search</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HOME PAGE -->
+        <section id="homePage" class="page active-page">
+            <section class="gallery">
+                <h2><i class="fas fa-camera-retro"></i> sweet gallery</h2>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </section>
+            <section class="menu-section">
+                <h2><i class="fas fa-book-open"></i> our menu</h2>
+                <div class="menu-grid" id="menuContainer"></div>
+            </section>
+            <section class="contact-tab" id="homeContact">
+                <div>
+                    <h3 style="font-size:1.8rem; color:#814f3b;">📞 contact us</h3>
+                    <p><i class="fas fa-phone-alt"></i> +91 94038 03425  |  <i class="fas fa-envelope"></i> hello@sugar.in</p>
+                </div>
+                <div>
+                    <i class="fab fa-instagram fa-2x" style="margin:0 8px; color:#9b6a56;"></i>
+                    <i class="fab fa-whatsapp fa-2x" style="color:#8e5e4a;"></i>
+                </div>
+            </section>
+        </section>
+
+        <!-- GALLERY PAGE -->
+        <section id="galleryPage" class="page">
+            <h2 style="font-size:2.5rem; color:#a55b45;"><i class="fas fa-camera"></i> all sweets Types of Sweet</h2>
+            <div class="gallery-grid" id="fullGalleryGrid" style="margin-top:2rem;"></div>
+        </section>
+
+        <!-- CONTACT PAGE -->
+        <section id="contactPage" class="page">
+            <div class="contact-tab" style="flex-direction:column; text-align:center; gap:2rem;">
+                <h2 style="font-size:2.8rem; color:#a55b45;"><i class="fas fa-heart"></i> get in touch</h2>
+                <div style="font-size:1.4rem; line-height:2.5;">
+                    <p><i class="fas fa-map-pin"></i> 123 Sweet Street, Sugar Nagar</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 94038 03425</p>
+                    <p><i class="fas fa-envelope"></i> hello@sugar.in</p>
+                    <p><i class="fab fa-instagram"></i> @sugar_lane  |  <i class="fab fa-whatsapp"></i> +91 98765 43210</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CART PAGE -->
+        <section id="cartPage" class="page">
+            <div class="cart-container">
+                <h1 style="color:#a55b45; font-size:2.8rem; border-left:12px solid #ecc0af; padding-left:1.2rem;">🛒 your cart</h1>
+                <div id="cartItemsList"></div>
+                <div class="cart-total" id="cartTotal">total: ₹ 0</div>
+                <div style="display:flex; gap:1rem; justify-content:flex-end; flex-wrap:wrap;">
+                    <button class="btn" id="confirmOrder"><i class="fas fa-check-circle"></i> confirm order</button>
+                    <button class="btn" id="printBill"><i class="fas fa-print"></i> print bill</button>
+                </div>
+                <div style="margin-top:2rem;">
+                    <button class="btn" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> back to shop</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN / SIGNUP PAGE -->
+        <section id="loginPage" class="page">
+            <div class="login-card">
+                <div class="login-tabs">
+                    <div class="login-tab active-login-tab" id="loginTabBtn" onclick="switchLoginPanel('login')">login</div>
+                    <div class="login-tab" id="signupTabBtn" onclick="switchLoginPanel('signup')">sign up</div>
+                </div>
+                <!-- login panel -->
+                <div id="loginPanel" class="login-panel active-login-panel">
+                    <div class="input-group"><label>email / phone</label><input type="text" id="loginUsername" placeholder="riya@sugar.in"></div>
+                    <div class="input-group"><label>password</label><input type="password" id="loginPassword" placeholder="******"></div>
+                    <button class="btn" id="loginSubmit" style="width:100%; padding:1rem;"><i class="fas fa-sign-in-alt"></i> login</button>
+                </div>
+                <!-- signup panel -->
+                <div id="signupPanel" class="login-panel">
+                    <div class="input-group"><label>full name</label><input type="text" id="signupName" placeholder="Priya Singh"></div>
+                    <div class="input-group"><label>email</label><input type="email" id="signupEmail" placeholder="priya@sugar.in"></div>
+                    <div class="input-group"><label>phone</label><input type="tel" id="signupPhone" placeholder="9876543210"></div>
+                    <div class="input-group"><label>password</label><input type="password" id="signupPassword" placeholder="******"></div>
+                    <button class="btn" id="signupSubmit" style="width:100%; padding:1rem;"><i class="fas fa-user-plus"></i> sign up</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN PAGE (with secure login) -->
+        <section id="adminPage" class="page">
+            <div class="admin-wrapper">
+                <h1 style="color:#a55b45;"><i class="fas fa-user-shield"></i> admin panel</h1>
+                
+                <!-- Admin Login Form (visible when not logged in) -->
+                <div id="adminLoginSection" class="admin-login-section">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="adminLoginEmail" placeholder="admin@gmail.com" value="admin@gmail.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="adminLoginPassword" placeholder="admin1234" value="admin1234">
+                    </div>
+                    <button class="btn" id="adminLoginBtn" style="width:100%;"><i class="fas fa-sign-in-alt"></i> login as admin</button>
+                    <p style="margin-top:1rem; color:#8f6b5b;">use admin@gmail.com / admin1234</p>
+                </div>
+
+                <!-- Admin Panel Content (hidden until login) -->
+                <div id="adminPanelContent" class="admin-panel-content hidden">
+                    <div class="admin-grid">
+                        <div class="card">
+                            <h3><i class="fas fa-users"></i> users</h3>
+                            <ul class="user-list" id="userList">
+                                <li>Riya · 9876543210 · riya@mail.com</li>
+                                <li>Amit · 9123456789 · amit@sweet.in</li>
+                                <li>Neha · 9988776655 · neha@candy.com</li>
+                                <li>Simran · 9876501234 · simi@lane.in</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3><i class="fas fa-box"></i> orders <span id="orderBadge" style="background:#cc8a78; color:white; border-radius:40px; padding:0.2rem 0.8rem; font-size:0.8rem; margin-left:0.5rem;"></span></h3>
+                            <ul class="order-list" id="orderList">
+                                <!-- static demo orders + new confirmed orders appear here -->
+                                <li>#104 · Riya · ₹1240 · 3 items</li>
+                                <li>#105 · Amit · ₹840 · 2 items</li>
+                                <li>#106 · Neha · ₹2120 · 5 items</li>
+                                <li>#107 · Simran · ₹560 · 1 item</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3><i class="fas fa-camera"></i> gallery</h3>
+                            <div class="gallery-preview" id="adminGalleryPreview"></div>
+                            <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1rem;">
+                                <button class="btn" id="adminAddPhoto"><i class="fas fa-plus"></i> add photo</button>
+                                <button class="btn btn-outline" id="adminDeletePhoto"><i class="fas fa-trash"></i> delete last</button>
+                            </div>
+                            <p id="adminFeedback" style="margin-top:0.8rem; color:#8a5e4b;"></p>
+                        </div>
+                    </div>
+                    <!-- removed admin signup section as requested -->
+                    <button class="btn" onclick="showPage('home')" style="margin-top:1.5rem;"><i class="fas fa-arrow-left"></i> back to home</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><i class="fas fa-crown"></i> sugar lane · every sweet tells a story <i class="fas fa-crown"></i></p>
+        <p style="margin-top:0.5rem;" id="footerHint"><i class="fas fa-home"></i> you are on home page</p>
+    </footer>
+
+    <script>
+        (function() {
+            // ----- DATA -----
+            const menuItems = [
+                { id: 1, name: "Gulab Jamun", price: 240, tags: "gulab jamun" },
+                { id: 2, name: "Kaju Katli", price: 560, tags: "kaju katli" },
+                { id: 3, name: "Jalebi", price: 180, tags: "jalebi" },
+                { id: 4, name: "Rasmalai", price: 320, tags: "rasmalai" },
+                { id: 5, name: "Motichoor Laddoo", price: 400, tags: "laddoo motichoor" },
+                { id: 6, name: "Besan Barfi", price: 300, tags: "barfi" },
+                { id: 7, name: "Peda", price: 280, tags: "peda" },
+                { id: 8, name: "Soan Papdi", price: 220, tags: "soan papdi" },
+                { id: 9, name: "Mysore Pak", price: 360, tags: "mysore pak" }
+            ];
+
+            // FIXED: Proper image mapping - each sweet gets its correct image
+            const galleryImages = {
+                1: "images/gulab-jamun.jpg", // Gulab Jamun
+                2: "images/Kaju-Katli.avif", // Kaju Katli
+                3: "images/jalebi.cms", // Jalebi
+                4: "images/rasmalai.avif", // Rasmalai
+                5: "images/Mothichur.jpg", // Motichoor
+                6: "images/barfi.jpg", // Barfi
+                7: "images/peda.jpg", // Peda
+                8: "images/sonpapdi.jfif", // Soan Papdi
+                9: "images/GheeMysorepak.webp"  // Mysore Pak
+            };
+
+            let galleryItems = [
+                { img: galleryImages[1], caption: "Gulab jamun" },
+                { img: galleryImages[2], caption: " kaju katli" },
+                { img: galleryImages[3], caption: " jalebi" },
+                { img: galleryImages[4], caption: " rasmalai" },
+                { img: galleryImages[5], caption: " motichoor" },
+                { img: galleryImages[6], caption: " barfi" },
+                { img: galleryImages[7], caption: " peda" },
+                { img: galleryImages[8], caption: " soan papdi" },
+                { img: galleryImages[9], caption: " mysore pak" }
+            ];
+
+            // Static orders (demo) + new orders will be added here
+            let orders = [
+                { id: '#104', name: 'Riya', total: 1240, items: 3 },
+                { id: '#105', name: 'Amit', total: 840, items: 2 },
+                { id: '#106', name: 'Neha', total: 2120, items: 5 },
+                { id: '#107', name: 'Simran', total: 560, items: 1 }
+            ];
+
+            let cart = JSON.parse(localStorage.getItem('sugarCart')) || [];
+            let loggedInUser = JSON.parse(localStorage.getItem('sugarUser')) || null;
+            let adminLoggedIn = false;
+
+            // ----- UTILS -----
+            function showToast(msg, duration = 2000) {
+                const t = document.getElementById('toast');
+                t.innerText = msg;
+                t.classList.remove('hidden');
+                setTimeout(() => t.classList.add('hidden'), duration);
+            }
+
+            function updateCartCount() {
+                const count = cart.reduce((acc, i) => acc + (i.kg || 1), 0);
+                document.getElementById('cartCount').innerText = count;
+            }
+
+            function saveCart() {
+                localStorage.setItem('sugarCart', JSON.stringify(cart));
+                updateCartCount();
+                renderCartPage();
+                // FIXED: Menu stays visible after adding to cart
+                if (document.getElementById('homePage').classList.contains('active-page')) {
+                    renderMenu(document.getElementById('searchInput')?.value || '');
+                }
+            }
+
+            function setLoggedInUser(name) {
+                loggedInUser = name;
+                localStorage.setItem('sugarUser', JSON.stringify(name));
+            }
+
+            // ----- RENDER GALLERY -----
+            function renderGalleries() {
+                const homeGrid = document.getElementById('galleryGrid');
+                const fullGrid = document.getElementById('fullGalleryGrid');
+                const html = galleryItems.map(item => 
+                    `<div class="gallery-item"><img src="${item.img}" alt="sweet" onerror="this.src='https://via.placeholder.com/400x300?text=Sweet'"><p>${item.caption}</p></div>`
+                ).join('');
+                if (homeGrid) homeGrid.innerHTML = html;
+                if (fullGrid) fullGrid.innerHTML = html;
+            }
+
+            // ----- RENDER MENU (with correct images) -----
+            function renderMenu(filter = '') {
+                const container = document.getElementById('menuContainer');
+                let filtered = menuItems;
+                if (filter.trim()) {
+                    const term = filter.toLowerCase().trim();
+                    filtered = menuItems.filter(s => s.name.toLowerCase().includes(term) || s.tags.toLowerCase().includes(term));
+                }
+                if (filtered.length === 0) {
+                    container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">🍭 no items found for "${filter}"</div>`;
+                    return;
+                }
+
+                container.innerHTML = filtered.map(s => {
+                    // FIXED: Each sweet gets its own correct image
+                    const imgUrl = galleryImages[s.id] || galleryImages[1];
+                    const itemInCart = cart.find(c => c.id === s.id);
+                    const qty = itemInCart ? itemInCart.kg || 1 : 0;
+
+                    return `
+                    <div class="menu-card" data-id="${s.id}">
+                        <img src="${imgUrl}" alt="${s.name}" style="width:100%; height:150px; object-fit:cover; border-radius:30px; margin-bottom:0.8rem;" onerror="this.src='https://via.placeholder.com/400x300?text=Sweet'">
+                        <h3>🍬 ${s.name}</h3>
+                        <div class="price">₹${s.price}/kg</div>
+                        <div class="card-actions">
+                            <button class="add-to-cart" data-id="${s.id}" data-name="${s.name}" data-price="${s.price}">
+                                <i class="fas fa-cart-plus"></i> add
+                            </button>
+                            <button class="remove-from-cart" data-id="${s.id}" ${qty === 0 ? 'disabled' : ''}>
+                                <i class="fas fa-trash-alt"></i> remove
+                            </button>
+                        </div>
+                        ${qty > 0 ? `<small style="color:#b45f4b;">✔ ${qty} kg in cart</small>` : ''}
+                    </div>
+                `}).join('');
+
+                document.querySelectorAll('.add-to-cart').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const id = Number(btn.dataset.id);
+                        const name = btn.dataset.name;
+                        const price = Number(btn.dataset.price);
+                        addToCart(id, name, price, btn);
+                    });
+                });
+                document.querySelectorAll('.remove-from-cart').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const id = Number(btn.dataset.id);
+                        removeFromCart(id, btn);
+                    });
+                });
+            }
+
+            // ----- ADD / REMOVE CART -----
+            window.addToCart = function(id, name, price, btnElement) {
+                const existing = cart.find(item => item.id === id);
+                if (existing) existing.kg = (existing.kg || 1) + 1;
+                else cart.push({ id, name, price, kg: 1, img: galleryImages[id] });
+                saveCart();
+
+                btnElement.innerHTML = '<i class="fas fa-check"></i> added';
+                btnElement.style.background = '#c7e0b1';
+                setTimeout(() => {
+                    btnElement.innerHTML = '<i class="fas fa-cart-plus"></i> add';
+                    btnElement.style.background = '';
+                }, 700);
+                showToast(`✨ ${name} added`, 800);
+            };
+
+            window.removeFromCart = function(id, btnElement) {
+                const index = cart.findIndex(item => item.id === id);
+                if (index === -1) return;
+                if (cart[index].kg > 1) cart[index].kg -= 1;
+                else cart.splice(index, 1);
+                saveCart();
+
+                btnElement.innerHTML = '<i class="fas fa-minus-circle"></i> removed';
+                btnElement.style.background = '#f0bcbc';
+                setTimeout(() => {
+                    btnElement.innerHTML = '<i class="fas fa-trash-alt"></i> remove';
+                    btnElement.style.background = '';
+                }, 500);
+                showToast('🗑️ updated', 600);
+            };
+
+            // ----- RENDER CART PAGE (with images) -----
+            function renderCartPage() {
+                const container = document.getElementById('cartItemsList');
+                if (cart.length === 0) {
+                    container.innerHTML = '<div class="cart-item" style="justify-content:center;">🛒 your cart is empty</div>';
+                    document.getElementById('cartTotal').innerText = 'total: ₹ 0';
+                    return;
+                }
+                let total = 0;
+                let html = '';
+                cart.forEach(item => {
+                    const itemTotal = item.price * (item.kg || 1);
+                    total += itemTotal;
+                    const imgUrl = galleryImages[item.id] || galleryImages[1];
+                    html += `
+                    <div class="cart-item">
+                        <img src="${imgUrl}" class="cart-item-img" onerror="this.src='https://via.placeholder.com/50?text=Sweet'">
+                        <div class="cart-item-details">
+                            <span>${item.name} x${item.kg || 1}kg</span>
+                            <span>₹${itemTotal} 
+                                <button class="cart-item-remove" onclick="removeSingleFromCart(${item.id})"><i class="fas fa-times-circle"></i></button>
+                            </span>
+                        </div>
+                    </div>`;
+                });
+                container.innerHTML = html;
+                document.getElementById('cartTotal').innerText = `total: ₹ ${total}`;
+            }
+
+            window.removeSingleFromCart = function(id) {
+                const index = cart.findIndex(i => i.id === id);
+                if (index > -1) {
+                    if (cart[index].kg > 1) cart[index].kg -= 1;
+                    else cart.splice(index, 1);
+                    saveCart();
+                    showToast('item updated', 600);
+                }
+            };
+
+            // ----- RENDER ADMIN ORDERS -----
+            function renderAdminOrders() {
+                const orderList = document.getElementById('orderList');
+                let html = '';
+                orders.slice().reverse().forEach(o => {
+                    html += `<li>${o.id} · ${o.name} · ₹${o.total} · ${o.items} items</li>`;
+                });
+                orderList.innerHTML = html;
+                document.getElementById('orderBadge').innerText = orders.length;
+            }
+
+            // ----- CONFIRM ORDER -----
+            document.getElementById('confirmOrder').addEventListener('click', () => {
+                if (!loggedInUser) {
+                    showToast('🔒 please login first!');
+                    showPage('login');
+                    return;
+                }
+                if (cart.length === 0) return showToast('cart is empty');
+                
+                const total = cart.reduce((acc,i) => acc + i.price * (i.kg||1),0);
+                const itemCount = cart.reduce((acc,i) => acc + (i.kg||1),0);
+                
+                const newOrderId = '#10' + (orders.length + 1);
+                const newOrder = {
+                    id: newOrderId,
+                    name: loggedInUser,
+                    total: total,
+                    items: itemCount
+                };
+                orders.push(newOrder);
+                
+                cart = [];
+                saveCart();
+                
+                showToast(`✅ order confirmed! total: ₹${total} (added to admin)`);
+                
+                if (document.getElementById('adminPage').classList.contains('active-page') && adminLoggedIn) {
+                    renderAdminOrders();
+                }
+            });
+
+            // ----- LOGIN / SIGNUP -----
+            window.switchLoginPanel = function(panel) {
+                document.getElementById('loginPanel').classList.remove('active-login-panel');
+                document.getElementById('signupPanel').classList.remove('active-login-panel');
+                document.getElementById('loginTabBtn').classList.remove('active-login-tab');
+                document.getElementById('signupTabBtn').classList.remove('active-login-tab');
+                if (panel === 'login') {
+                    document.getElementById('loginPanel').classList.add('active-login-panel');
+                    document.getElementById('loginTabBtn').classList.add('active-login-tab');
+                } else {
+                    document.getElementById('signupPanel').classList.add('active-login-panel');
+                    document.getElementById('signupTabBtn').classList.add('active-login-tab');
+                }
+            };
+
+            document.getElementById('loginSubmit').addEventListener('click', () => {
+                const user = document.getElementById('loginUsername').value.trim();
+                if (!user) return alert('enter username/email');
+                setLoggedInUser(user);
+                showToast(`👋 welcome back, ${user}!`);
+                setTimeout(() => showPage('home'), 1000);
+            });
+
+            document.getElementById('signupSubmit').addEventListener('click', () => {
+                const name = document.getElementById('signupName').value.trim();
+                if (!name) return alert('enter name');
+                setLoggedInUser(name);
+                showToast(`✨ welcome ${name}! (signed up)`);
+                setTimeout(() => showPage('home'), 1000);
+            });
+
+            // ----- ADMIN LOGIN (secure) -----
+            document.getElementById('adminLoginBtn').addEventListener('click', () => {
+                const email = document.getElementById('adminLoginEmail').value.trim();
+                const password = document.getElementById('adminLoginPassword').value.trim();
+                
+                if (email === 'admin@gmail.com' && password === 'admin1234') {
+                    adminLoggedIn = true;
+                    document.getElementById('adminLoginSection').classList.add('hidden');
+                    document.getElementById('adminPanelContent').classList.remove('hidden');
+                    renderAdminOrders();
+                    renderAdminGallery();
+                    showToast('👑 admin login successful');
+                } else {
+                    showToast('❌ invalid credentials');
+                }
+            });
+
+            // ----- ADMIN GALLERY -----
+            function renderAdminGallery() {
+                const preview = document.getElementById('adminGalleryPreview');
+                preview.innerHTML = galleryItems.map(item => `<img src="${item.img}" onerror="this.src='https://via.placeholder.com/80?text=Sweet'">`).join('');
+            }
+
+            // ----- PAGE SWITCHING -----
+            window.showPage = function(pageId) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+                document.getElementById(pageId + 'Page').classList.add('active-page');
+
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-tab'));
+                const activeTab = document.getElementById('tab-' + pageId);
+                if (activeTab) activeTab.classList.add('active-tab');
+
+                document.getElementById('searchSection').style.display = pageId === 'home' ? 'flex' : 'none';
+
+                const hint = document.getElementById('footerHint');
+                hint.innerHTML = `<i class="fas fa-${pageId==='home'?'home':pageId==='gallery'?'images':pageId==='contact'?'phone':pageId==='admin'?'user-shield':pageId==='cart'?'shopping-bag':'user'}"></i> you are on ${pageId} page`;
+
+                if (pageId === 'cart') renderCartPage();
+                if (pageId === 'gallery') renderGalleries();
+                if (pageId === 'home') renderMenu(document.getElementById('searchInput')?.value || '');
+                if (pageId === 'admin') {
+                    if (!adminLoggedIn) {
+                        document.getElementById('adminLoginSection').classList.remove('hidden');
+                        document.getElementById('adminPanelContent').classList.add('hidden');
+                    } else {
+                        document.getElementById('adminLoginSection').classList.add('hidden');
+                        document.getElementById('adminPanelContent').classList.remove('hidden');
+                        renderAdminOrders();
+                        renderAdminGallery();
+                    }
+                }
+            };
+
+            // ----- INIT -----
+            document.addEventListener('DOMContentLoaded', () => {
+                renderGalleries();
+                renderMenu('');
+                updateCartCount();
+                renderAdminGallery();
+                renderAdminOrders();
+
+                document.getElementById('searchBtn').addEventListener('click', () => {
+                    renderMenu(document.getElementById('searchInput').value);
+                });
+                document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                    if (e.key === 'Enter') renderMenu(e.target.value);
+                });
+
+                document.getElementById('printBill').addEventListener('click', () => {
+                    if (cart.length === 0) return showToast('nothing to print');
+                    let bill = '🍬 SUGAR LANE BILL 🍬\n\n';
+                    cart.forEach(i => bill += `${i.name} x${i.kg||1}kg = ₹${i.price*(i.kg||1)}\n`);
+                    const total = cart.reduce((acc,i) => acc + i.price*(i.kg||1),0);
+                    bill += `\nTOTAL: ₹${total}\n\nThank you!`;
+                    alert(bill);
+                });
+
+                document.getElementById('adminAddPhoto').addEventListener('click', () => {
+                    const newImg = `https://picsum.photos/200/150?random=${Math.floor(Math.random()*1000)}`;
+                    galleryItems.push({ img: newImg, caption: 'new sweet' });
+                    renderAdminGallery();
+                    renderGalleries();
+                    document.getElementById('adminFeedback').innerText = '✨ photo added';
+                    showToast('photo added');
+                });
+                document.getElementById('adminDeletePhoto').addEventListener('click', () => {
+                    if (galleryItems.length > 0) {
+                        galleryItems.pop();
+                        renderAdminGallery();
+                        renderGalleries();
+                        document.getElementById('adminFeedback').innerText = '✖️ last photo deleted';
+                        showToast('photo deleted');
+                    } else {
+                        document.getElementById('adminFeedback').innerText = 'no photos left';
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
